@@ -1,0 +1,15 @@
+#!/bin/sh
+# Installs what is needed on first use, then opens Täsmä. Requires Python 3.9 or newer.
+set -e
+cd "$(dirname "$0")"
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null; then
+  echo "Täsmä requires Python 3.9 or newer. It is available at https://www.python.org/downloads/"
+  exit 1
+fi
+if [ ! -f .venv/ready ]; then
+  echo "Installing (first time only, usually under a minute)..."
+  python3 -m venv .venv
+  .venv/bin/python -m pip install -q --disable-pip-version-check -r requirements.txt
+  touch .venv/ready
+fi
+exec .venv/bin/python run_demo.py "$@"

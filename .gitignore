@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.py[cod]
+data/*.db
+data/audit_log.jsonl
+.venv/
+.ruff_cache/

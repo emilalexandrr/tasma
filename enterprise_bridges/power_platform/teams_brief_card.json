@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "{{decision}} \u00b7 {{client}}",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "{{reason}}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Background: {{background}}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Portfolio: {{total_eur}}",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Arrange a call",
+      "data": {
+        "action": "book_call"
+      }
+    }
+  ]
+}

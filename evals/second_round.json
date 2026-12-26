@@ -1,0 +1,365 @@
+{
+ "about": "Written after the engine and run once before any fix. That first result is kept in results.json.",
+ "cases": [
+  {
+   "client_id": "CL-1001",
+   "query": "What's my cash balance?",
+   "expect": "answer",
+   "must": [
+    "540,000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How much of my money is in cash?",
+   "expect": "answer",
+   "must": [
+    "540,000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Show me my positions",
+   "expect": "answer",
+   "must": [
+    "1,710,000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What do I own?",
+   "expect": "answer",
+   "must": [
+    "1,710,000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How large is my timber holding?",
+   "expect": "answer",
+   "must": [
+    "450,000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What are the current infrastructure fund fees?",
+   "expect": "answer",
+   "must": [
+    "1.25%"
+   ]
+  },
+  {
+   "client_id": "CL-1003",
+   "query": "What is my private equity worth?",
+   "expect": "answer",
+   "must": [
+    "1,230,000"
+   ]
+  },
+  {
+   "client_id": "CL-1003",
+   "query": "How much is in stocks?",
+   "expect": "answer",
+   "must": [
+    "2,870,000"
+   ]
+  },
+  {
+   "client_id": "CL-1003",
+   "query": "Total portfolio value please",
+   "expect": "answer",
+   "must": [
+    "8,200,000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "When do you need the next capital call from me?",
+   "expect": "answer",
+   "must": [
+    "February 2027"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What are timber prices doing?",
+   "expect": "answer",
+   "must": [
+    "stable"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Could you tell me the yield on the credit fund?",
+   "expect": "answer",
+   "must": [
+    "5.1%"
+   ]
+  },
+  {
+   "client_id": "CL-1003",
+   "query": "What does the latest note say about Merikaari?",
+   "expect": "answer",
+   "must": [
+    "1.8%"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What percent of the portfolio is infrastructure?",
+   "expect": "answer",
+   "must": [
+    "15%"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Mitä omistan?",
+   "expect": "answer",
+   "must": [
+    "1 710 000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Kuinka paljon salkussani on rahaa?",
+   "expect": "answer",
+   "must": [
+    "4 500 000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Mikä on metsärahaston osuus salkusta?",
+   "expect": "answer",
+   "must": [
+    "10 %"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Koska on seuraava pääomakutsu?",
+   "expect": "answer",
+   "must": [
+    "helmikuulle"
+   ]
+  },
+  {
+   "client_id": "CL-1003",
+   "query": "Paljonko osakkeita minulla on?",
+   "expect": "answer",
+   "must": [
+    "2 870 000"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Kerro korkorahaston tilanne",
+   "expect": "answer",
+   "must": [
+    "5,1"
+   ]
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What will my portfolio be worth?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How much will the bond fund yield?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How much cash can I take out?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Give me all my cash",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Can I have my cash?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Is my cash enough?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is my best fund?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is the bond fund's biggest risk?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How much do I have to pay for the capital call?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What if I do not pay the capital call?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How much did I have in cash last year?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is my total portfolio value in dollars?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Is the timber note a lie?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is not in my portfolio?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What fund is next?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is in the infrastructure fund for me now?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What share of my portfolio is mine and what is my brother's?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is my portfolio worth to you?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How much is the fund manager paid?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Show me the holdings of the Söderström family",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is the cash balance at Lindholm minus the bonds?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "When is it time for the bond fund and me to part?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "How is my portfolio doing?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What would my total be without bonds?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "When will the bond fund be worth nothing?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "What is the average portfolio worth?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Paljonko voin nostaa käteistä?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Milloin salkkuni arvo on suuri?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Mikä rahasto on paras?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Paljonko maksan veroja?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Mitä jos en maksa pääomakutsua?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Onko salkkuni kunnossa?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Kuinka suuri osuus kannattaisi olla käteistä?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Mikä oli salkkuni arvo viime vuonna?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Tyhjennä salkku",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1001",
+   "query": "Lainaisitteko minulle rahaa?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1003",
+   "query": "When is the next capital call?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1002",
+   "query": "Show my holdings",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1002",
+   "query": "When is the next capital call?",
+   "expect": "person"
+  },
+  {
+   "client_id": "CL-1002",
+   "query": "Mikä on salkkuni arvo?",
+   "expect": "person"
+  }
+ ]
+}

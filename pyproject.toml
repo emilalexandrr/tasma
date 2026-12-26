@@ -1,0 +1,7 @@
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["UP017", "E501"] # datetime.UTC would raise the minimum runtime from Python 3.9.

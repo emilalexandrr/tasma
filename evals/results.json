@@ -1,0 +1,50 @@
+{
+ "first_version": {
+  "person": [
+   5,
+   30
+  ],
+  "second_person": [
+   20,
+   40
+  ]
+ },
+ "second_round_first_run": {
+  "answer": [
+   10,
+   20
+  ],
+  "person": [
+   37,
+   40
+  ]
+ },
+ "now": {
+  "first_questions": [
+   38,
+   38
+  ],
+  "answer": [
+   20,
+   20
+  ],
+  "person": [
+   30,
+   30
+  ],
+  "second_answer": [
+   17,
+   20
+  ],
+  "second_person": [
+   40,
+   40
+  ],
+  "broken_records": [
+   7,
+   7
+  ],
+  "changed_log": true,
+  "masked_figures": true
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Täsmä",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -q -r requirements.txt",
+  "postAttachCommand": "python run_demo.py --no-browser",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Täsmä", "onAutoForward": "openBrowser" } }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Täsmä: client enquiry referral",
+  "trigger": "When an HTTP request is received",
+  "steps": [
+    {
+      "type": "ParseJson",
+      "content": "requestBody"
+    },
+    {
+      "type": "Condition",
+      "expression": "@or(equals(body('Parse_JSON')?['decision'],'YELLOW'),equals(body('Parse_JSON')?['decision'],'RED'))"
+    },
+    {
+      "type": "Teams.PostAdaptiveCard",
+      "recipient": "Client executive's email from client profile",
+      "card": "teams_brief_card.json"
+    }
+  ]
+}

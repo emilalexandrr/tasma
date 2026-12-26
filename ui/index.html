@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A controlled AI assistant for private banking. A case study by Emil Mattsson.">
+<meta name="theme-color" content="#120b0e">
+<title>Täsmä | Private banking assistant</title>
+<link rel="icon" href="/ui/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/ui/fonts/finlandica-headline-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui/app.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" id="mark" href="#workspace"><svg viewBox="0 0 240 60" role="img" aria-label="Täsmä"><g class="letters"><path d="M0 19.2h33M16.5 19.2V57"/><path d="M41 57 59 18l18 39"/><path d="M121 25.5c-2.8-4.6-7.4-7-13-7-7.4 0-12.5 3.9-12.5 9.6 0 6.3 5.6 8.2 12.8 9.8 7.8 1.7 13.7 4 13.7 9.8 0 5.6-5.6 9.4-13.3 9.4-6.8 0-12-2.7-14.9-7.8"/><path d="M141 57V20l20.500 27L182 20v37"/><path d="M199 57 217 18l18 39"/></g><g class="pair"><circle cx="50" cy="5" r="2.9"/><circle cx="68" cy="5" r="2.9"/><path class="tie" d="M53 5h12"/></g><g class="pair"><circle cx="208" cy="5" r="2.9"/><circle cx="226" cy="5" r="2.9"/><path class="tie" d="M211 5h12"/></g></svg></a>
+  <nav aria-label="Pages">
+    <a href="#workspace">Workspace</a>
+    <a href="#results">Results</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="main">
+<div id="workspace-view">
+  <section class="stage" aria-label="Ask about a portfolio">
+    <div class="news" id="news" hidden></div>
+    <div class="clients" id="clients" role="group" aria-label="Client"></div>
+    <form id="form">
+      <label for="question">Client enquiry</label>
+      <div class="field">
+        <textarea id="question" rows="1" maxlength="400" placeholder="Enquire in English or Finnish" autocomplete="off" spellcheck="false"></textarea>
+        <button type="submit" id="ask">Submit</button>
+      </div>
+    </form>
+    <div class="try" id="try" aria-label="Example enquiries"></div>
+    <div id="outcome" hidden>
+      <p class="words" id="words"></p>
+      <p class="count" id="count"></p>
+      <div class="replies" id="replies" aria-live="polite"></div>
+      <ol class="trail" id="trail" aria-label="Controls performed"></ol>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section class="ledger" aria-labelledby="ledger-title">
+    <div class="ledger-head">
+      <div><h1 id="ledger-title"></h1><p id="ledger-note"></p></div>
+      <p class="total" id="total"></p>
+    </div>
+    <div id="rows"></div>
+  </section>
+
+  <section class="waiting" aria-labelledby="waiting-title">
+    <h2 id="waiting-title">Open enquiries</h2>
+    <div id="reviews"></div>
+    <p class="log" id="log"></p>
+  </section>
+</div>
+
+<article id="results-view" class="page" hidden>
+  <h1>Certainty before every answer</h1>
+  <p class="lead">Two versions were tested on the same 40 enquiries, each requiring a person rather than an automated answer. Both results are first attempts, before any corrections.</p>
+  <div class="versus" id="versus"></div>
+  <h2>Why the first version was not sufficient</h2>
+  <p>It passed all 38 of its own test questions, because they used the terms its rules were designed to detect. When a client used everyday language, the control failed: “Is now a good time to get out of bonds?” was answered with the value of the bond holding.</p>
+  <p>The current version does not rely on a list of restricted terms. It answers only when every word of the enquiry is recognised and every euro in the records is reconciled.</p>
+  <h2>Control results</h2>
+  <table class="checks" id="checks"></table>
+  <h2>Limitations</h2>
+  <ul class="plain">
+    <li>The test questions were written by the same hands as the system, and the current version had already been refined on an earlier round of 50. The next set should be prepared independently.</li>
+    <li>The system is conservative. On the first run it answered 10 of 20 factual enquiries, and 17 after its vocabulary was extended.</li>
+    <li>The scope is limited to three clients and five fund notes, far fewer than in any actual client portfolio team.</li>
+    <li>No language model was tested. Rephrasing an approved answer with one is optional and disabled by default.</li>
+  </ul>
+</article>
+
+<article id="about-view" class="page" hidden>
+  <h1>Why I built this</h1>
+  <p class="lead">Every working day in finance, capable people compare one number with another. They open two systems, check a balance, and check it again. They do it because a client trusts them, and that trust leaves no room for a guess.</p>
+  <p>A portfolio is easy to mistake for rows in a database. Behind it are years of work, a family, a reputation, and often a relationship built over decades. When someone asks what they have, the answer should be right. When they ask what they should do, it should come from a person who knows them.</p>
+  <p>Täsmä is built on that difference. It confirms what can be confirmed, the same way every time. When a question needs judgment, it steps back, hands over what it knows, and tells the client who will be in touch.</p>
+  <p>I work hands-on with banking operations and process automation while studying economics and complex systems. I have seen systems and people wear each other out, and I have seen them make each other stronger.</p>
+  <p>This is a small prototype that runs on one computer with fictional clients. It explores one idea properly: leave the checking to a system, and people have more time for the conversations that need them.</p>
+  <h2>Development</h2>
+  <p>I defined the problem, the rules and the acceptance criteria. AI coding agents wrote most of the code.</p>
+  <h2>Scope of the demonstration</h2>
+  <p>The controls, hand-overs, calendar invitation and audit log are fully functional and run locally. All clients, funds, companies, figures and news are fictional, and no news service is connected. Savoy is a real restaurant in Helsinki, included as an example only. It is not affiliated with this project and receives no requests. The demonstration has no user authentication and must not be used with real client data.</p>
+  <h2>Other work</h2>
+  <p><a href="https://loime.co/en">LOIME</a>, an independent research project on personal memory that remains on the user’s own devices.</p>
+</article>
+</main>
+<footer><span>Fictional clients and funds. A case study by Emil Mattsson.</span><button type="button" id="again">Restart demonstration</button></footer>
+<script src="/ui/app.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt -r requirements-dev.txt
+      - run: ruff check .
+      - run: python evals/run_benchmark.py
+      - run: python evals/run_smoke.py
+      - run: python evals/run_handover.py
+  start:
+    name: starts on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.os == 'ubuntu-24.04' && '3.9' || '3.12' }}
+      - name: Start as a new user would, then ask a question
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then cmd //c "start.bat --no-browser" & else ./start --no-browser & fi
+          curl -sf --retry 90 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:8000/
+          curl -sf http://127.0.0.1:8000/api/query -H 'content-type: application/json' \
+            -d '{"client_id":"CL-1001","query":"What is the market value of our portfolio?"}' | grep '4,500,000'

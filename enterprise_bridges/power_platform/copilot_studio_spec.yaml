@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: Täsmä
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /api/query:
+    post:
+      operationId: queryPortfolio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_id, query]
+              properties:
+                client_id: {type: string}
+                query: {type: string}
+                model: {type: string}
+      responses:
+        '200': {description: Controlled answer and audit data}
+  /api/reconcile/{client_id}:
+    post:
+      operationId: reconcileClient
+      parameters:
+        - {name: client_id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Reconciliation result}
